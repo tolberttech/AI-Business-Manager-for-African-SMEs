@@ -6,4 +6,4 @@ export const Input = ({ className, ...p }: React.ComponentProps<"input">) => <in
 export const Textarea = ({ className, ...p }: React.ComponentProps<"textarea">) => <textarea className={cn(base, "min-h-20 py-2", className)} {...p} />;
 /** Native select: the fastest and most familiar picker on low-end phones. */
 export const Select = ({ className, ...p }: React.ComponentProps<"select">) => <select className={cn(base, "h-10 pr-8", className)} {...p} />;
-export const Label = ({ className, ...p }: React.ComponentProps<"label">) => <label className={cn("text-sm font-medium", className)} {...p} />;
+export const Label = ({ className, ...p }: React.ComponentProps<"label">) => <label className={cn("block text-sm font-medium", className)} {...p} />;

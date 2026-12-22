@@ -44,8 +44,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
         <div className="min-w-0 space-y-4">
           <Card>
             <Table>
-              <THead><TR><TH>Item</TH><TH num>Qty</TH><TH num>Price</TH><TH num>Amount</TH></TR></THead>
-              <TBody>{i.items.map((x) => <TR key={x.id}><TD>{x.productId && can(role, "inventory.view") ? <Link href={`/b/${slug}/inventory/${x.productId}`} className="hover:underline">{x.description}</Link> : x.description}</TD><TD num>{qty(x.quantity)}</TD><TD num>{m(x.unitPrice)}</TD><TD num>{m(x.lineTotal)}</TD></TR>)}</TBody>
+              <THead><TR><TH>Item</TH><TH num className="max-sm:hidden">Qty</TH><TH num className="max-sm:hidden">Price</TH><TH num>Amount</TH></TR></THead>
+              <TBody>{i.items.map((x) => <TR key={x.id}><TD>{x.productId && can(role, "inventory.view") ? <Link href={`/b/${slug}/inventory/${x.productId}`} className="hover:underline">{x.description}</Link> : x.description}<span className="block text-xs text-muted-foreground sm:hidden">{qty(x.quantity)} × {m(x.unitPrice)}</span></TD><TD num className="max-sm:hidden">{qty(x.quantity)}</TD><TD num className="max-sm:hidden">{m(x.unitPrice)}</TD><TD num>{m(x.lineTotal)}</TD></TR>)}</TBody>
             </Table>
             <dl className="ml-auto max-w-xs space-y-1.5 border-t p-4 text-sm tabular-nums">
               {([["Subtotal", m(i.subtotal)], ...(i.discount.isZero() ? [] : [["Discount", `-${m(i.discount)}`]]), ...(i.taxRate.isZero() ? [] : [[`${biz.taxName} (${i.taxRate}%)`, m(i.taxAmount)]])] as [string, string][]).map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-muted-foreground">{k}</dt><dd>{v}</dd></div>)}

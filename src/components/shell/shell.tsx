@@ -119,7 +119,7 @@ export function Shell({ workspace: w, businesses, user, notifications, banner, c
           <Dialog open={menu} onOpenChange={setMenu}><SheetContent title="Menu" side="left" className="pt-10">{sidebar}</SheetContent></Dialog>
           <button onClick={() => setSearch(true)} className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border bg-card px-3 text-sm text-muted-foreground hover:bg-muted sm:max-w-xs"><Search className="size-4 shrink-0" /><span className="truncate">Search</span><kbd className="ml-auto hidden rounded border px-1.5 text-[0.6875rem] sm:block">Ctrl K</kbd></button>
           <div className="ml-auto flex items-center gap-0.5">
-            {hasAi && <Button variant={ai ? "secondary" : "ghost"} size="sm" className="hidden sm:inline-flex" onClick={() => (ai ? setAi(false) : openAi())}><Sparkles />Ask AI</Button>}
+            {hasAi && <Button variant={ai ? "secondary" : "ghost"} size="sm" className="max-sm:w-10 max-sm:px-0 max-sm:text-primary" aria-label="Ask AI" onClick={() => (ai ? setAi(false) : openAi())}><Sparkles /><span className="max-sm:hidden">Ask AI</span></Button>}
             <DropdownMenu onOpenChange={(o) => { if (o && unread) void mutate(w.slug, "notifications.read", {}); }}>
               <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className="relative"><Bell />{unread > 0 && <span className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.625rem] font-semibold text-destructive-foreground">{unread > 9 ? "9+" : unread}</span>}</Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-[min(22rem,calc(100vw-1.5rem))]">
@@ -147,7 +147,6 @@ export function Shell({ workspace: w, businesses, user, notifications, banner, c
       </div>
       {hasAi && (
         <>
-          {!ai && section !== "assistant" && <button onClick={openAi} aria-label="Ask the assistant" className="fixed right-4 bottom-5 z-30 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg sm:hidden"><Sparkles className="size-6" /></button>}
           <aside ref={panel} hidden={!ai} aria-label="Assistant" className="fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l bg-popover shadow-xl [&[hidden]]:hidden sm:w-[26rem] xl:shadow-none">
             {aiMounted && <ChatPanel />}
             <Button variant="ghost" size="sm" className="absolute top-2.5 right-3" onClick={() => setAi(false)}>Close</Button>

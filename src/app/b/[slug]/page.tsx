@@ -58,25 +58,29 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Stat label="Low stock" value={String(d.inventory?.lowStock.length ?? 0)} hint={(d.inventory?.lowStock.length ?? 0) === 1 ? "product" : "products"} href={`${b}/inventory?low=1`} />
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <Card className="min-w-0"><CardHeader><CardTitle>Revenue and costs, last 6 months</CardTitle></CardHeader><CardContent><TrendChart data={d.trend} currency={currency} /></CardContent></Card>
-        <Card className="min-w-0">
-          <CardHeader><CardTitle>Needs attention</CardTitle></CardHeader>
-          <CardContent className="px-2 py-3">
-            {!insights.length && <p className="flex items-center gap-2 px-3 py-6 text-sm text-muted-foreground"><CheckCircle2 className="size-4 text-primary" />Nothing urgent right now.</p>}
-            <ul>{insights.map((i) => {
-              const Icon = i.level === "critical" ? CircleAlert : i.level === "good" ? CheckCircle2 : AlertTriangle;
-              return <li key={i.title}><Link href={i.href} className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm hover:bg-muted"><Icon className={cn("mt-0.5 size-4 shrink-0", i.level === "critical" ? "text-destructive" : i.level === "good" ? "text-primary" : "text-warning")} /><span className="min-w-0 flex-1"><span className="font-medium">{i.title}</span><span className="mt-0.5 block text-muted-foreground">{i.detail}</span></span><ChevronRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" /></Link></li>;
-            })}</ul>
-          </CardContent>
-        </Card>
-        <Card className="min-w-0">
-          <CardHeader>
-            <div><CardTitle>AI recommendations</CardTitle><CardDescription className="mt-1">{insight ? `Written ${fmtDateTime(insight.createdAt, tz)}` : "Advice based on your own records"}</CardDescription></div>
-            {hasFeature(plan, "insights") && <InsightButton again={!!insight} />}
-          </CardHeader>
-          <CardContent>{insight ? <div className="prose-chat text-sm"><ReactMarkdown disallowedElements={["img"]}>{insight.content}</ReactMarkdown></div> : <p className="text-sm text-muted-foreground">{hasFeature(plan, "insights") ? "The assistant reviews your profit, cash, debts and stock, then suggests what to do next. Uses one AI message." : <>Included from the Professional plan. <Link href={`${b}/settings/billing`} className="text-primary underline">See plans</Link></>}</p>}</CardContent>
-        </Card>
-        <Card className="min-w-0"><CardHeader><CardTitle>Where the money went</CardTitle></CardHeader><CardContent>{d.pl.expenses.length ? <RankBars currency={currency} rows={d.pl.expenses.slice(0, 6).map((e) => ({ name: e.name, value: e.amount.toNumber() }))} /> : <p className="text-sm text-muted-foreground">No expenses recorded this month.</p>}</CardContent></Card>
+        <div className="min-w-0 space-y-4">
+          <Card className="min-w-0"><CardHeader><CardTitle>Revenue and costs, last 6 months</CardTitle></CardHeader><CardContent><TrendChart data={d.trend} currency={currency} /></CardContent></Card>
+          <Card className="min-w-0">
+            <CardHeader>
+              <div><CardTitle>AI recommendations</CardTitle><CardDescription className="mt-1">{insight ? `Written ${fmtDateTime(insight.createdAt, tz)}` : "Advice based on your own records"}</CardDescription></div>
+              {hasFeature(plan, "insights") && <InsightButton again={!!insight} />}
+            </CardHeader>
+            <CardContent>{insight ? <div className="prose-chat text-sm"><ReactMarkdown disallowedElements={["img"]}>{insight.content}</ReactMarkdown></div> : <p className="text-sm text-muted-foreground">{hasFeature(plan, "insights") ? "The assistant reviews your profit, cash, debts and stock, then suggests what to do next. Uses one AI message." : <>Included from the Professional plan. <Link href={`${b}/settings/billing`} className="text-primary underline">See plans</Link></>}</p>}</CardContent>
+          </Card>
+        </div>
+        <div className="min-w-0 space-y-4">
+          <Card className="min-w-0">
+            <CardHeader><CardTitle>Needs attention</CardTitle></CardHeader>
+            <CardContent className="px-2 py-3">
+              {!insights.length && <p className="flex items-center gap-2 px-3 py-6 text-sm text-muted-foreground"><CheckCircle2 className="size-4 text-primary" />Nothing urgent right now.</p>}
+              <ul>{insights.map((i) => {
+                const Icon = i.level === "critical" ? CircleAlert : i.level === "good" ? CheckCircle2 : AlertTriangle;
+                return <li key={i.title}><Link href={i.href} className="flex items-start gap-3 rounded-md px-3 py-2.5 text-sm hover:bg-muted"><Icon className={cn("mt-0.5 size-4 shrink-0", i.level === "critical" ? "text-destructive" : i.level === "good" ? "text-primary" : "text-warning")} /><span className="min-w-0 flex-1"><span className="font-medium">{i.title}</span><span className="mt-0.5 block text-muted-foreground">{i.detail}</span></span><ChevronRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" /></Link></li>;
+              })}</ul>
+            </CardContent>
+          </Card>
+          <Card className="min-w-0"><CardHeader><CardTitle>Where the money went</CardTitle></CardHeader><CardContent>{d.pl.expenses.length ? <RankBars currency={currency} rows={d.pl.expenses.slice(0, 6).map((e) => ({ name: e.name, value: e.amount.toNumber() }))} /> : <p className="text-sm text-muted-foreground">No expenses recorded this month.</p>}</CardContent></Card>
+        </div>
       </div>
     </>
   );

@@ -23,7 +23,8 @@ export function Stat({ label, value, hint, change, goodWhenUp = true, href, tone
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className={cn("mt-1.5 text-lg font-semibold tracking-tight break-words tabular-nums sm:text-xl", tone === "danger" && "text-destructive")}>{value}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-        {change != null && change !== 0 && <span className={cn("inline-flex items-center gap-0.5 font-medium", good ? "text-accent-foreground" : "text-destructive")}>{change > 0 ? <ArrowUpRight className="size-3.5" /> : <ArrowDownRight className="size-3.5" />}{Math.abs(change)}%</span>}
+        {/* Changes against a tiny or negative base are arithmetic noise. */}
+        {change != null && change !== 0 && Math.abs(change) < 1000 && <span className={cn("inline-flex items-center gap-0.5 font-medium", good ? "text-accent-foreground" : "text-destructive")}>{change > 0 ? <ArrowUpRight className="size-3.5" /> : <ArrowDownRight className="size-3.5" />}{Math.abs(change)}%</span>}
         {hint}
       </div>
     </Card>

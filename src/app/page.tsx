@@ -21,7 +21,7 @@ const AREAS = [
 ] as const;
 const RULES = [
   ["Answers come from your records", "The assistant looks figures up and calculates them exactly. It marks any amount it couldn't trace back to your books."],
-  ["Nothing happens without you", "Recording payments, sending emails and removing records wait until you press Confirm."],
+  ["Money moves only when you say so", "It can write drafts, tasks and letters for you. Recording payments, changing stock, sending emails and removing records wait until you press Confirm."],
   ["Your business stays private", "Each business is separated inside the database itself. Staff see only what their role allows."],
 ] as const;
 
