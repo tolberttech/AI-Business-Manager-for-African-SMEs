@@ -16,8 +16,8 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "tsx scripts/seed.ts",
-    "admin:grant": "tsx scripts/grant-admin.ts",
+    "db:seed": "tsx --conditions=react-server scripts/seed.ts",
+    "admin:grant": "tsx --conditions=react-server scripts/grant-admin.ts",
     "db:backup": "bash scripts/backup.sh"
   },
   "dependencies": {

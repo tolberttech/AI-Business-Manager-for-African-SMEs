@@ -3,7 +3,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { systemDb } from "./db";
 import { sendEmail } from "./email";
-import { APP_URL, emailConfigured, googleConfigured, isProd } from "./env";
+import { APP_URL, googleConfigured, isProd, mustVerifyEmail } from "./env";
 
 export const auth = betterAuth({
   appName: "AI Business Manager Africa",
@@ -18,7 +18,7 @@ export const auth = betterAuth({
     minPasswordLength: 10,
     maxPasswordLength: 128,
     // Verification is mandatory in production. Local development without SMTP skips it.
-    requireEmailVerification: isProd ? process.env.ALLOW_UNVERIFIED_EMAIL !== "true" : emailConfigured(),
+    requireEmailVerification: mustVerifyEmail(),
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
       await sendEmail({ to: user.email, subject: "Reset your password", text: `Hello ${user.name},\nUse the button below to choose a new password. The link expires in one hour. If you didn't ask for this, ignore this email.`, action: { label: "Reset password", url } });

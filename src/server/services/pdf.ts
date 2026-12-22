@@ -121,7 +121,7 @@ export async function receiptPdf(ctx: Ctx, inv: FullInvoice, paymentId: string) 
   });
 }
 
-export async function reportPdf(ctx: Ctx, title: string, subtitle: string, sections: { heading: string; cols: Col[]; rows: { cells: string[]; bold?: boolean }[] }[]) {
+export async function reportPdf(ctx: Ctx, title: string, subtitle: string, sections: { heading: string; note?: string; cols: Col[]; rows: { cells: string[]; bold?: boolean }[] }[]) {
   const img = await logo(ctx);
   return render((d) => {
     let y = letterhead(d, ctx, img) + 18;
@@ -132,6 +132,7 @@ export async function reportPdf(ctx: Ctx, title: string, subtitle: string, secti
     for (const s of sections) {
       if (y + 70 > BOTTOM) { d.addPage(); y = 48; }
       d.font("b").fontSize(11).fillColor(INK).text(s.heading, L, y);
+      if (s.note) d.font("r").fontSize(8.5).fillColor(MUTED).text(s.note, L, d.y + 3, { width: W });
       y = table(d, d.y + 6, s.cols, s.rows.length ? s.rows : [{ cells: s.cols.map((_, i) => (i ? "" : "Nothing in this period")) }]) + 20;
     }
   });

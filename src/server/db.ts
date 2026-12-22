@@ -23,13 +23,13 @@ export type Tx = Prisma.TransactionClient;
  * business. Role and setting are LOCAL, so they vanish with the transaction and are
  * safe with connection pooling.
  */
-export function tenantTx<T>(businessId: string, fn: (db: Tx) => Promise<T>): Promise<T> {
+export function tenantTx<T>(businessId: string, fn: (db: Tx) => Promise<T>, timeout = 30_000): Promise<T> {
   return systemDb.$transaction(
     async (db) => {
       await db.$executeRaw`SELECT set_config('app.business_id', ${businessId}, true)`;
       await db.$executeRawUnsafe("SET LOCAL ROLE abm_tenant");
       return fn(db);
     },
-    { maxWait: 10_000, timeout: 30_000 },
+    { maxWait: 10_000, timeout },
   );
 }

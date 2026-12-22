@@ -26,12 +26,12 @@ export interface Ctx extends Actor {
   today: Date;
 }
 
-export function withTenant<T>(actor: Actor, fn: (ctx: Ctx) => Promise<T>): Promise<T> {
+export function withTenant<T>(actor: Actor, fn: (ctx: Ctx) => Promise<T>, timeout?: number): Promise<T> {
   return tenantTx(actor.businessId, async (db) => {
     const business = await db.business.findUniqueOrThrow({ where: { id: actor.businessId } });
     const subscription = await db.subscription.findUnique({ where: { businessId: actor.businessId } });
     return fn({ ...actor, db, business, subscription, plan: effectivePlan(subscription), today: todayIn(business.timezone) });
-  });
+  }, timeout);
 }
 
 export function requirePermission(ctx: Ctx, ...ps: Permission[]) {

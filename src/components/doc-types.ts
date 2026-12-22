@@ -1,0 +1,1 @@
+export const DOC_TYPES = [{ value: "LETTER", label: "Letter" }, { value: "MESSAGE", label: "Customer message" }, { value: "MARKETING", label: "Marketing" }, { value: "REPORT", label: "Report" }, { value: "OTHER", label: "Other" }];

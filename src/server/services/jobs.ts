@@ -20,7 +20,6 @@ interface Note { key: string; title: string; body: string; link: string; permiss
 export async function refreshNotifications(ctx: Ctx) {
   const notes: Note[] = [];
   const week = Math.floor(ctx.today.getTime() / (7 * 86_400_000));
-  const m = (n: { toString(): string }) => money(n, ctx.business.currency);
   for (const i of (await receivables(ctx)).items.filter((i) => i.daysLate > 0)) notes.push({ key: `overdue:${i.id}:${week}`, title: `${i.number} is overdue`, body: `${i.customer} owes ${money(i.due, i.currency)}, ${i.daysLate} days late.`, link: `sales/${i.id}`, permission: "sales.view" });
   for (const b of (await payables(ctx)).items.filter((b) => b.dueDate && daysBetween(ctx.today, b.dueDate) <= 3)) notes.push({ key: `bill:${b.id}:${week}`, title: `Bill ${b.number} ${b.daysLate ? "is overdue" : "is due soon"}`, body: `${money(b.due, b.currency)} to ${b.supplier}, due ${fmtDate(b.dueDate)}.`, link: "money/bills", permission: "finance.view" });
   if (hasFeature(ctx.plan, "inventory")) for (const p of (await inventorySummary(ctx)).lowStock) notes.push({ key: `low:${p.id}:${week}`, title: `${p.name} is running low`, body: `${p.quantity} ${p.unit} left. Reorder level is ${p.reorderLevel}.`, link: `inventory/${p.id}`, permission: "inventory.view" });
