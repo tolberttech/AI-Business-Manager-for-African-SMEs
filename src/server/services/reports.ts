@@ -226,7 +226,7 @@ export function deriveInsights(d: FullDashboard, slug: string, m: (n: Decimal) =
   if (d.change.revenue !== null && d.change.revenue <= -15) add("warning", "Sales are falling", `Revenue is ${Math.abs(d.change.revenue)}% lower than at the same point last month.`, "reports");
   if (d.change.revenue !== null && d.change.revenue >= 15) add("good", "Sales are growing", `Revenue is ${d.change.revenue}% higher than at the same point last month.`, "reports");
   if (d.change.expenses !== null && d.change.expenses >= 25 && d.pl.totalExpenses.gt(d.prev.totalExpenses)) add("warning", "Expenses are rising quickly", `Up ${d.change.expenses}% on the same point last month${d.pl.expenses[0] ? `. The largest is ${d.pl.expenses[0].name} (${m(d.pl.expenses[0].amount)})` : ""}.`, "reports");
-  for (const b of d.budgets.filter((b) => b.usedPct >= 90).slice(0, 2)) add(b.usedPct > 100 ? "critical" : "warning", `${b.category} budget ${b.usedPct > 100 ? "exceeded" : "almost used"}`, `${b.usedPct}% of ${m(b.budget)} spent.`, "money/budgets");
+  for (const b of d.budgets.filter((b) => b.usedPct >= 90).slice(0, 2)) add(b.usedPct > 100 ? "critical" : "warning", `${b.category} budget ${b.usedPct > 100 ? "exceeded" : b.usedPct === 100 ? "used up" : "almost used"}`, `${b.usedPct}% of ${m(b.budget)} spent.`, "money/budgets");
   if (d.inventory?.lowStock.length) add("warning", `${d.inventory.lowStock.length} ${d.inventory.lowStock.length === 1 ? "product is" : "products are"} running low`, d.inventory.lowStock.slice(0, 3).map((p) => p.name).join(", "), "inventory?low=1");
   return out.slice(0, 6);
 }

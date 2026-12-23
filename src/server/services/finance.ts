@@ -376,3 +376,10 @@ export async function voidBill(ctx: Ctx, id: string) {
 }
 
 export const nextMonths = (from: Date, n: number) => Array.from({ length: n }, (_, i) => addMonths(monthStart(from), i));
+
+const EXPORT_MAX = 5000;
+export async function listTransactionsForExport(ctx: Ctx, { from, to }: { from: Date; to: Date }) {
+  requirePermission(ctx, "finance.view");
+  const rows = await ctx.db.transaction.findMany({ where: { date: { gte: from, lte: to } }, include: { account: { select: { name: true } }, category: { select: { name: true } } }, orderBy: [{ date: "desc" }, { createdAt: "desc" }], take: EXPORT_MAX + 1 });
+  return { rows: rows.slice(0, EXPORT_MAX), truncated: rows.length > EXPORT_MAX };
+}
