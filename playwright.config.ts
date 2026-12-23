@@ -10,7 +10,7 @@ export default defineConfig({
   webServer: [
     { command: "node e2e/fake-ai.mjs", url: "http://localhost:3199/health", reuseExistingServer: false },
     {
-      command: "npx next start -p 3100", url: "http://localhost:3100/login", reuseExistingServer: false, timeout: 60_000,
+      command: "npm start -- -p 3100", url: "http://localhost:3100/login", reuseExistingServer: false, timeout: 60_000,
       env: {
         DATABASE_URL: DB, DIRECT_URL: DB, APP_URL: "http://localhost:3100", BETTER_AUTH_SECRET: "e2e-only-secret-e2e-only-secret-e2e", CRON_SECRET: "e2e-cron",
         ALLOW_UNVERIFIED_EMAIL: "true", ALLOW_LOCAL_STORAGE: "true", DISABLE_AUTH_RATE_LIMIT: "true", SMTP_URL: "", S3_BUCKET: "", GOOGLE_CLIENT_ID: "", OPENAI_API_KEY: "", GEMINI_API_KEY: "",

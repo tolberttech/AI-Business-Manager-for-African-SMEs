@@ -15,4 +15,5 @@ COPY --from=build --chown=node:node /app ./
 USER node
 EXPOSE 3000
 # Run `npx prisma migrate deploy` once per release, before starting the new version.
-CMD ["npx", "next", "start", "-p", "3000"]
+# Idle connections stay open longer than most load balancers keep them (60 s), so none is closed mid-request.
+CMD ["npx", "next", "start", "-p", "3000", "--keepAliveTimeout", "65000"]
