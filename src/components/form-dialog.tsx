@@ -2,6 +2,7 @@
 import { useId, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { MAX_UPLOAD, TOO_BIG } from "@/lib/upload";
 import { Button, type buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
@@ -40,6 +41,7 @@ export function ActionForm({ action, fields, hidden, submit = "Save", onDone, cl
       if (f.type === "file") {
         const file = (form.elements.namedItem(f.name) as HTMLInputElement).files?.[0];
         if (!file) continue;
+        if (file.size > MAX_UPLOAD) return void toast.error(TOO_BIG);
         setUploading(true);
         const fd = new FormData();
         fd.set("file", file);

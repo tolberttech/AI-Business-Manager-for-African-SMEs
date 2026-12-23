@@ -55,7 +55,7 @@ The default Anthropic model, `claude-opus-5-6`, needs 30-day data retention on y
 
 1. Create a PostgreSQL 16+ database (Neon, Supabase and others). Use its pooled address for `DATABASE_URL`, in transaction mode, and its direct address for `DIRECT_URL`. Set `DATABASE_POOL_MAX=3`.
 2. Import this repository and add the settings above.
-3. Run `npm run db:deploy` against the production database before each release that changes `prisma/migrations`.
+3. Deploy. Production builds create and update the tables themselves (`vercel-build` in `package.json`). Preview builds never change the database, but they do use it if you give them its address, so set `DATABASE_URL` for Production only.
 4. `vercel.json` already runs the daily job at 05:00 UTC.
 
 **Any container host**: use the `Dockerfile`, run `npx prisma migrate deploy` for each release, and call the daily job from a scheduler:

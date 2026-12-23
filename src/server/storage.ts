@@ -3,12 +3,12 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { MAX_UPLOAD, TOO_BIG } from "@/lib/upload";
 import { audit, requirePermission, type Ctx } from "./context";
 import { isProd } from "./env";
 import { AppError, notFound } from "./errors";
 
 const LOCAL = path.join(process.cwd(), ".storage");
-export const MAX_UPLOAD = 5 * 1024 * 1024;
 let s3: S3Client | undefined;
 
 function client() {
@@ -34,7 +34,7 @@ export function sniffType(b: Buffer): { mime: string; ext: string } | null {
 
 /** Stores a private file; it is only ever served through /b/[slug]/files/[id]. */
 export async function saveUpload(ctx: Ctx, file: File, allow: "image" | "any" = "any") {
-  if (file.size > MAX_UPLOAD) throw new AppError("Files must be smaller than 5 MB.");
+  if (file.size > MAX_UPLOAD) throw new AppError(TOO_BIG);
   const buf = Buffer.from(await file.arrayBuffer());
   const type = sniffType(buf);
   if (!type || (allow === "image" && !type.mime.startsWith("image/"))) {

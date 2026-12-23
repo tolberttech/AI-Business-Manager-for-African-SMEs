@@ -75,6 +75,9 @@ test("a shop's first week: accounts, stock, invoice, payment, expense, reports a
   await page.getByLabel(/Receipt photo/).setInputFiles({ name: "fake.png", mimeType: "image/png", buffer: Buffer.from("<script>alert(1)</script>") });
   await page.getByRole("button", { name: "Save" }).click();
   await toast(page, "Please upload a PNG, JPEG or PDF"); // judged by content, not by name
+  await page.getByLabel(/Receipt photo/).setInputFiles({ name: "big.png", mimeType: "image/png", buffer: Buffer.alloc(4 * 1024 * 1024 + 1) });
+  await page.getByRole("button", { name: "Save" }).click();
+  await toast(page, "smaller than 4 MB");
   await page.getByLabel(/Receipt photo/).setInputFiles({ name: "receipt.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") });
   await page.getByRole("button", { name: "Save" }).click();
   await toast(page, "Expense recorded");
